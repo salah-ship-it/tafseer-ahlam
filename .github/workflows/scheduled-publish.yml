@@ -1,10 +1,10 @@
 name: Scheduled publish
-# Runs at 09:05, 14:05 and 20:05 UTC. When a post's publishAt time has passed,
+# Runs every hour at :05 so each article goes live at its own time (5 a day per site). When a post's publishAt time has passed,
 # it records the post in data/published-log.json and pushes. That push makes
 # Vercel rebuild the site, so the post appears. No deploy hook or secret needed.
 on:
   schedule:
-    - cron: "5 9,14,20 * * *"
+    - cron: "5 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
