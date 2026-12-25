@@ -1,5 +1,4 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tafseer-ahlam.com'
+export const SITE_URL = 'https://tafseerdreams.com'
 
 export const SITE_NAME = 'تفسير الأحلام'
 export const SITE_DESCRIPTION =

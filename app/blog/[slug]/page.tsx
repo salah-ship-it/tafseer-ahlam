@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import taxonomy from '@/data/taxonomy.json'
 import { SITE_NAME, SITE_URL } from '@/lib/config'
 import type { BlogPost } from '@/lib/types'
-
-const BLOG_DIR = join(process.cwd(), 'data', 'blog')
+import { getPublishedPost, getPublishedPosts, publishedAt } from '@/lib/posts'
+import ArticleBody from '@/components/ArticleBody'
+import AdabBox from '@/components/AdabBox'
 
 type TaxNode = {
   slug: string
@@ -23,22 +22,11 @@ export const dynamicParams = false
 // ─── data helpers ─────────────────────────────────────────────────────────────
 
 function getAllSlugs(): string[] {
-  try {
-    return readdirSync(BLOG_DIR)
-      .filter((f) => f.endsWith('.json'))
-      .map((f) => f.replace('.json', ''))
-  } catch {
-    return []
-  }
+  return getPublishedPosts().map((p) => p.slug)
 }
 
 function getPost(slug: string): BlogPost | null {
-  try {
-    const raw = readFileSync(join(BLOG_DIR, `${slug}.json`), 'utf-8')
-    return JSON.parse(raw) as BlogPost
-  } catch {
-    return null
-  }
+  return getPublishedPost(slug)
 }
 
 // Deterministic 3-pick from L3 taxonomy nodes, seeded by slug chars.
@@ -60,7 +48,7 @@ function getRelatedDreams(slug: string): TaxNode[] {
 
 function extractYouTubeId(post: BlogPost): string | null {
   if (post.youtubeId) return post.youtubeId
-  const m = post.youtubeUrl.match(/[?&]v=([a-zA-Z0-9_-]{11})/)
+  const m = (post.youtubeUrl ?? '').match(/[?&]v=([a-zA-Z0-9_-]{11})/)
   return m ? m[1] : null
 }
 
@@ -136,17 +124,25 @@ export default async function BlogPostPage({
     url: pageUrl,
     ...(post.thumbnailUrl ? { image: post.thumbnailUrl } : {}),
     inLanguage: 'ar',
-    datePublished: `${post.date}T00:00:00+00:00`,
-    dateModified: `${post.date}T00:00:00+00:00`,
-    author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    datePublished: publishedAt(post),
+    dateModified: post.updatedAt ?? publishedAt(post),
+    author: { '@type': 'Organization', name: post.author ?? `فريق ${SITE_NAME}`, url: SITE_URL },
+    mainEntityOfPage: pageUrl,
     publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
   }
 
-  // Paragraph array — split on blank lines for clean rendering
-  const paragraphs = post.content
-    .split(/\n{2,}/)
-    .map((p) => p.trim())
-    .filter(Boolean)
+  const faqSchema =
+    post.faq && post.faq.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: post.faq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        }
+      : null
 
   return (
     <>
@@ -162,6 +158,14 @@ export default async function BlogPostPage({
           __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
         }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
 
       {/* ── AdSense: leaderboard ── */}
       {/* data-slot="leaderboard-blog-top" */}
@@ -209,8 +213,8 @@ export default async function BlogPostPage({
           </div>
 
           <p className="text-muted text-sm font-tajawal text-center">
-            <time dateTime={post.date}>
-              {new Date(post.date).toLocaleDateString('ar-SA', {
+            <time dateTime={publishedAt(post)}>
+              {new Date(publishedAt(post)).toLocaleDateString('ar-SA', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',
@@ -247,13 +251,49 @@ export default async function BlogPostPage({
         </p>
 
         {/* ── Article body ── */}
-        <section aria-label="محتوى المقال" className="space-y-5">
-          {paragraphs.map((para, i) => (
-            <p key={i} className="text-cream/80 leading-[2] text-base">
-              {para}
-            </p>
-          ))}
-        </section>
+        <ArticleBody content={post.content} />
+
+        {/* ── FAQ ── */}
+        {post.faq && post.faq.length > 0 && (
+          <section aria-labelledby="faq-heading" className="mt-12">
+            <h2 id="faq-heading" className="font-amiri text-gold text-2xl font-bold mb-5">
+              أسئلة شائعة
+            </h2>
+            <dl className="space-y-5">
+              {post.faq.map((f, i) => (
+                <div key={i} className="rounded-xl border border-gold/15 bg-navy-light px-5 py-4">
+                  <dt className="font-amiri text-gold text-lg font-semibold mb-2">{f.q}</dt>
+                  <dd className="text-cream/80 leading-[2]">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+
+        {/* ── Sources ── */}
+        {post.sources && post.sources.length > 0 && (
+          <section aria-labelledby="sources-heading" className="mt-12">
+            <h2 id="sources-heading" className="font-amiri text-gold text-2xl font-bold mb-4">
+              المصادر
+            </h2>
+            <ul className="list-disc ps-6 space-y-2 text-cream/75 text-sm leading-relaxed">
+              {post.sources.map((src, i) => (
+                <li key={i}>
+                  {src.url ? (
+                    <a href={src.url} className="text-gold/80 hover:text-gold underline" rel="noopener" target="_blank">
+                      {src.title}
+                    </a>
+                  ) : (
+                    src.title
+                  )}
+                  {src.reference ? ` — ${src.reference}` : ''}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <AdabBox />
 
         {/* ── AdSense: in-article ── */}
         {/* data-slot="in-article-blog" */}

@@ -1,9 +1,7 @@
 import type { MetadataRoute } from 'next'
-import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import taxonomy from '@/data/taxonomy.json'
 import { SITE_URL } from '@/lib/config'
-import type { BlogPost } from '@/lib/types'
+import { getPublishedPosts, publishedAt } from '@/lib/posts'
 
 type TaxNode = {
   slug: string
@@ -11,19 +9,8 @@ type TaxNode = {
 }
 
 const nodes = taxonomy as TaxNode[]
-const BLOG_DIR = join(process.cwd(), 'data', 'blog')
-
 function getBlogEntries(): { slug: string; date: string }[] {
-  try {
-    return readdirSync(BLOG_DIR)
-      .filter((f) => f.endsWith('.json'))
-      .map((f) => {
-        const post = JSON.parse(readFileSync(join(BLOG_DIR, f), 'utf-8')) as BlogPost
-        return { slug: post.slug, date: post.date }
-      })
-  } catch {
-    return []
-  }
+  return getPublishedPosts().map((p) => ({ slug: p.slug, date: p.updatedAt ?? publishedAt(p) }))
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {

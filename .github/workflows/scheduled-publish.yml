@@ -1,0 +1,22 @@
+name: Scheduled publish
+
+# Rebuilds the site at the calendar's slot times so posts with a future publishAt go live.
+# GitHub cron runs in UTC: 09:05, 14:05, 20:05 UTC.
+on:
+  schedule:
+    - cron: '5 9,14,20 * * *'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "VERCEL_DEPLOY_HOOK secret is not set yet; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"

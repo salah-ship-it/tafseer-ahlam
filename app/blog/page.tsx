@@ -1,26 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { SITE_NAME, SITE_URL } from '@/lib/config'
-import type { BlogPost } from '@/lib/types'
-
-const BLOG_DIR = join(process.cwd(), 'data', 'blog')
-
-function getAllPosts(): BlogPost[] {
-  try {
-    return readdirSync(BLOG_DIR)
-      .filter((f) => f.endsWith('.json'))
-      .map((f) => JSON.parse(readFileSync(join(BLOG_DIR, f), 'utf-8')) as BlogPost)
-      .sort((a, b) => b.date.localeCompare(a.date))
-  } catch {
-    return []
-  }
-}
+import { getPublishedPosts } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: 'مقالات تفسير الأحلام',
-  description: 'مقالات ومواضيع متخصصة في تفسير الأحلام والرؤى بحسب ابن سيرين والنابلسي، مستوحاة من قناة الشيخ إسماعيل الجابري',
+  description: 'مقالات في تفسير الأحلام وآداب الرؤيا، بالرجوع إلى القرآن والسنة الصحيحة وكتب المعبّرين',
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
     title: 'مقالات تفسير الأحلام',
@@ -38,20 +23,17 @@ export const metadata: Metadata = {
 }
 
 export default function BlogPage() {
-  const posts = getAllPosts()
+  const posts = getPublishedPosts()
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-10">
       {/* ── Header ── */}
       <header className="mb-12 text-center">
-        <p className="font-tajawal text-gold/50 text-sm tracking-widest mb-4 uppercase">
-          الشيخ إسماعيل الجابري
-        </p>
         <h1 className="font-amiri text-gold text-4xl sm:text-5xl font-bold mb-4">
           مقالات تفسير الأحلام
         </h1>
         <p className="text-cream/60 text-lg max-w-xl mx-auto leading-relaxed">
-          مواضيع وتفاسير منتقاة، مستوحاة من قناة الشيخ إسماعيل الجابري على يوتيوب
+          مقالات في تفسير الأحلام وآداب الرؤيا، بالرجوع إلى القرآن والسنة الصحيحة وكتب المعبّرين
         </p>
       </header>
 

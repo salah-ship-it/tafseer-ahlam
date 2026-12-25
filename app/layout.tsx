@@ -33,16 +33,27 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} - ابن سيرين والنابلسي`,
     description: SITE_DESCRIPTION,
+    images: [{ url: '/og-default.png', width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${SITE_NAME} - ابن سيرين والنابلسي`,
     description: SITE_DESCRIPTION,
+    images: ['/og-default.png'],
   },
   robots: { index: true, follow: true },
   verification: {
     google: 'zPrpkWS1s2iim_K2azmPoAE3g2R38wNzsb_RAcLU9Z8',
   },
+}
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_NAME,
+  alternateName: 'Tafseer Dreams',
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon.svg`,
 }
 
 const websiteSchema = {
@@ -77,6 +88,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
       <body className="min-h-screen bg-navy text-cream font-tajawal antialiased flex flex-col">
