@@ -1,22 +1,31 @@
 name: Scheduled publish
-
-# Rebuilds the site at the calendar's slot times so posts with a future publishAt go live.
-# GitHub cron runs in UTC: 09:05, 14:05, 20:05 UTC.
+# Runs at 09:05, 14:05 and 20:05 UTC. When a post's publishAt time has passed,
+# it records the post in data/published-log.json and pushes. That push makes
+# Vercel rebuild the site, so the post appears. No deploy hook or secret needed.
 on:
   schedule:
-    - cron: '5 9,14,20 * * *'
+    - cron: "5 9,14,20 * * *"
   workflow_dispatch:
-
+permissions:
+  contents: write
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
 jobs:
-  rebuild:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Vercel deploy hook
+      - uses: actions/checkout@v4
+      - name: Find posts that are due
+        id: due
+        run: node .github/scripts/publish-due.mjs
+      - name: Commit and push
+        if: steps.due.outputs.changed == 'true'
         env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          DUE: ${{ steps.due.outputs.slugs }}
         run: |
-          if [ -z "$HOOK" ]; then
-            echo "VERCEL_DEPLOY_HOOK secret is not set yet; skipping."
-            exit 0
-          fi
-          curl -fsS -X POST "$HOOK"
+          git config user.name "salah-ship-it"
+          git config user.email "252933210+salah-ship-it@users.noreply.github.com"
+          git add data/published-log.json
+          git commit -m "Publish: $DUE"
+          git push
