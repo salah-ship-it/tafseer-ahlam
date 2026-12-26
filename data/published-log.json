@@ -7,6 +7,26 @@
     {
       "slug": "nisbat-kitab-tafsir-al-ahlam-ibn-sirin",
       "publishAt": "2026-12-25T15:00:00+00:00"
+    },
+    {
+      "slug": "ruyat-al-asad-fil-manam-lil-azba",
+      "publishAt": "2026-12-26T08:00:00+00:00"
+    },
+    {
+      "slug": "ruyat-al-hisan-al-abyad-fil-manam-lil-azba",
+      "publishAt": "2026-12-26T20:00:00+00:00"
+    },
+    {
+      "slug": "ruyat-al-naml-fil-manam-lil-azba",
+      "publishAt": "2026-12-26T14:00:00+00:00"
+    },
+    {
+      "slug": "ruyat-al-samak-fil-manam-lil-azba",
+      "publishAt": "2026-12-26T17:00:00+00:00"
+    },
+    {
+      "slug": "ruyat-al-thuban-fil-manam-lil-azba",
+      "publishAt": "2026-12-26T11:00:00+00:00"
     }
   ]
 }
