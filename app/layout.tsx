@@ -21,7 +21,7 @@ const tajawal = Tajawal({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} - ابن سيرين والنابلسي`,
+    default: `${SITE_NAME} - دلالات الرموز وآداب الرؤيا`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     locale: 'ar_SA',
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${SITE_NAME} - ابن سيرين والنابلسي`,
+    title: `${SITE_NAME} - دلالات الرموز وآداب الرؤيا`,
     description: SITE_DESCRIPTION,
     images: [{ url: '/og-default.png', width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${SITE_NAME} - ابن سيرين والنابلسي`,
+    title: `${SITE_NAME} - دلالات الرموز وآداب الرؤيا`,
     description: SITE_DESCRIPTION,
     images: ['/og-default.png'],
   },
@@ -145,7 +145,7 @@ export default function RootLayout({
                   ✦ تفسير الأحلام
                 </p>
                 <p className="text-muted text-sm leading-relaxed">
-                  موقع متخصص في تفسير الرؤى والأحلام وفق منهج العلماء المسلمين — ابن سيرين والنابلسي وغيرهم.
+                  موقع متخصص في تفسير الرؤى والأحلام بالرجوع إلى القرآن والسنة الصحيحة وما يذكره المعبّرون، وكل تعبير ظني.
                 </p>
               </div>
 

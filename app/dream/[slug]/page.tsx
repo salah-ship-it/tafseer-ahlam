@@ -231,7 +231,7 @@ export default async function DreamPage({ params }: Props) {
                 <div key={i} className="interp-card rounded-2xl border border-gold/15 bg-navy-light p-6">
                   <h3 className="font-amiri text-gold-light text-xl font-semibold mb-3 flex items-center gap-2">
                     <span className="text-gold/40 text-sm">✦</span>
-                    تفسير {interp.source}
+                    {interp.source}
                   </h3>
                   <p className="text-cream/75 leading-[2] text-base">{interp.text}</p>
                 </div>
@@ -246,7 +246,7 @@ export default async function DreamPage({ params }: Props) {
               قريباً — تفسير حلم {nameAr}
             </h2>
             <p className="text-cream/60 leading-relaxed max-w-md mx-auto">
-              {taxNode?.descriptionAr ? `${taxNode.descriptionAr}. ` : ''}نعمل على إضافة تفسير تفصيلي لهذه الرؤيا قريباً بحسب ابن سيرين والنابلسي.
+              {taxNode?.descriptionAr ? `${taxNode.descriptionAr}. ` : ''}نعمل على إضافة تفسير تفصيلي لهذه الرؤيا قريباً.
             </p>
           </section>
         )}

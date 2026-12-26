@@ -2,7 +2,7 @@ export const SITE_URL = 'https://tafseerdreams.com'
 
 export const SITE_NAME = 'تفسير الأحلام'
 export const SITE_DESCRIPTION =
-  'تفسير أحلامك بدقة وأمانة بحسب ابن سيرين والنابلسي والعلماء الكبار'
+  'تفسير أحلامك بدقة وأمانة بالرجوع إلى القرآن والسنة الصحيحة وما يذكره المعبّرون'
 
 export const CATEGORIES = [
   { name: 'الحيوانات', icon: '🦁', slug: 'الحيوانات' },

@@ -16,7 +16,7 @@ const l1Nodes = allNodes.filter((n) => n.level === 1)
 
 const pageUrl = `${SITE_URL}/categories`
 const title = 'جميع فئات تفسير الأحلام'
-const description = 'استعرض جميع فئات تفسير الأحلام — من الحيوانات والماء إلى الزواج والموت والمهن والألوان وغيرها من الفئات بحسب ابن سيرين والنابلسي'
+const description = 'استعرض جميع فئات تفسير الأحلام — من الحيوانات والماء إلى الزواج والموت والمهن والألوان وغيرها من الفئات'
 
 export const metadata: Metadata = {
   title,

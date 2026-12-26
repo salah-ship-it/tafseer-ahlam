@@ -30,11 +30,6 @@ export default function DreamCard({ dream, showCategory = true }: Props) {
       <p className="text-cream/60 text-sm leading-relaxed line-clamp-3">
         {dream.summary}
       </p>
-      <div className="mt-4 flex items-center gap-1 text-gold/40 text-xs font-tajawal">
-        <span>ابن سيرين</span>
-        <span className="text-gold/20">•</span>
-        <span>النابلسي</span>
-      </div>
     </Link>
   )
 }

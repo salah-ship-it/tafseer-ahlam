@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
     title: 'مقالات تفسير الأحلام',
-    description: 'مقالات ومواضيع متخصصة في تفسير الأحلام والرؤى بحسب ابن سيرين والنابلسي',
+    description: 'مقالات ومواضيع متخصصة في تفسير الأحلام والرؤى وآداب الرؤيا',
     url: `${SITE_URL}/blog`,
     type: 'website',
     locale: 'ar_SA',

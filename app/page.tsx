@@ -19,18 +19,18 @@ const l1Nodes = allNodes.filter((n) => n.level === 1)
 const l3Nodes = allNodes.filter((n) => n.level === 3)
 
 export const metadata: Metadata = {
-  title: 'تفسير الأحلام - ابن سيرين والنابلسي',
+  title: 'تفسير الأحلام - دلالات الرموز وآداب الرؤيا',
   description: SITE_DESCRIPTION,
   alternates: { canonical: SITE_URL },
   openGraph: {
-    title: 'تفسير الأحلام - ابن سيرين والنابلسي',
+    title: 'تفسير الأحلام - دلالات الرموز وآداب الرؤيا',
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'تفسير الأحلام - ابن سيرين والنابلسي',
+    title: 'تفسير الأحلام - دلالات الرموز وآداب الرؤيا',
     description: SITE_DESCRIPTION,
   },
 }
@@ -89,7 +89,7 @@ export default function HomePage() {
             {SITE_NAME}
           </h1>
           <p className="hero-fade hero-fade-delay-3 font-tajawal text-cream/60 text-lg sm:text-xl mb-6 leading-relaxed">
-            اكتشف معاني رؤاك بتفاسير ابن سيرين والنابلسي والعلماء الكبار
+            اكتشف دلالات رؤاك عند المعبّرين، مع آداب الرؤيا من القرآن والسنة الصحيحة
           </p>
 
           <div className="diamond-divider hero-fade hero-fade-delay-3 mb-8" aria-hidden="true" />
