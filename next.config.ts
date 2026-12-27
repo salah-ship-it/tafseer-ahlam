@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Blog posts are read from data/blog on the live site too (see lib/posts.ts).
+  outputFileTracingIncludes: { "/**": ["./data/blog/**/*"] },
   async redirects() {
     // Posts taken down Dec 2026 (they quoted a living sheikh with words he didn't say).
     return [

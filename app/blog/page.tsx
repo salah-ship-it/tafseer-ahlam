@@ -3,6 +3,9 @@ import Link from 'next/link'
 import { SITE_NAME, SITE_URL } from '@/lib/config'
 import { getPublishedPosts } from '@/lib/posts'
 
+// Re-checked every 5 minutes on the live site, so a post appears within minutes of its publishAt time without a rebuild.
+export const revalidate = 300
+
 export const metadata: Metadata = {
   title: 'مقالات تفسير الأحلام',
   description: 'مقالات في تفسير الأحلام وآداب الرؤيا، بالرجوع إلى القرآن والسنة الصحيحة وكتب المعبّرين',

@@ -12,14 +12,12 @@ export function isPublished(post: BlogPost, now: Date = new Date()): boolean {
   return new Date(publishedAt(post)).getTime() <= now.getTime()
 }
 
+// Throws if the folder can't be read, so a failed re-check on the live site keeps
+// the last good page instead of replacing it with an empty one.
 function readAll(): BlogPost[] {
-  try {
-    return readdirSync(BLOG_DIR)
-      .filter((f) => f.endsWith('.json'))
-      .map((f) => JSON.parse(readFileSync(join(BLOG_DIR, f), 'utf-8')) as BlogPost)
-  } catch {
-    return []
-  }
+  return readdirSync(BLOG_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(readFileSync(join(BLOG_DIR, f), 'utf-8')) as BlogPost)
 }
 
 /** Published posts only, newest first. */

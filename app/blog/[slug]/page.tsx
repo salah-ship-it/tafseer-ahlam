@@ -17,7 +17,10 @@ type TaxNode = {
 
 const l3Nodes = (taxonomy as TaxNode[]).filter((n) => n.level === 3)
 
-export const dynamicParams = false
+// Posts scheduled after the last build render on first request once their time has passed.
+export const dynamicParams = true
+// Re-checked every 5 minutes on the live site, so a post appears within minutes of its publishAt time without a rebuild.
+export const revalidate = 300
 
 // ─── data helpers ─────────────────────────────────────────────────────────────
 

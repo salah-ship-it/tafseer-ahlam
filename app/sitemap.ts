@@ -3,6 +3,9 @@ import taxonomy from '@/data/taxonomy.json'
 import { SITE_URL } from '@/lib/config'
 import { getPublishedPosts, publishedAt } from '@/lib/posts'
 
+// Re-checked every 5 minutes on the live site, so a post appears within minutes of its publishAt time without a rebuild.
+export const revalidate = 300
+
 type TaxNode = {
   slug: string
   level: number
