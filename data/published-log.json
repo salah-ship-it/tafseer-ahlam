@@ -75,6 +75,18 @@
     {
       "slug": "ruyat-masjid-kabir-fil-manam-lil-azba",
       "publishAt": "2026-12-29T11:00:00+00:00"
+    },
+    {
+      "slug": "ruyat-al-madrasa-fil-manam-lil-azba",
+      "publishAt": "2026-12-29T20:00:00+00:00"
+    },
+    {
+      "slug": "ruyat-bayt-kabir-fil-manam-lil-azba",
+      "publishAt": "2026-12-29T14:00:00+00:00"
+    },
+    {
+      "slug": "ruyat-qabr-jadid-fil-manam-lil-azba",
+      "publishAt": "2026-12-29T17:00:00+00:00"
     }
   ]
 }
