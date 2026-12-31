@@ -87,6 +87,34 @@
     {
       "slug": "ruyat-qabr-jadid-fil-manam-lil-azba",
       "publishAt": "2026-12-29T17:00:00+00:00"
+    },
+    {
+      "slug": "ruyat-al-mayyit-fil-manam-lil-azba",
+      "publishAt": "2026-12-31T21:10:00+00:00"
+    },
+    {
+      "slug": "ruyat-al-zilzal-fil-manam-lil-azba",
+      "publishAt": "2026-12-31T21:30:00+00:00"
+    },
+    {
+      "slug": "ruyat-mawt-al-ab-fil-manam-lil-azba",
+      "publishAt": "2026-12-31T20:50:00+00:00"
+    },
+    {
+      "slug": "ruyat-mawt-al-nafs-fil-manam-lil-azba",
+      "publishAt": "2026-12-31T20:30:00+00:00"
+    },
+    {
+      "slug": "ruyat-rih-shadida-fil-manam-lil-azba",
+      "publishAt": "2026-12-31T21:50:00+00:00"
+    },
+    {
+      "slug": "ruyat-shams-mushriqa-fil-manam-lil-azba",
+      "publishAt": "2026-12-31T22:30:00+00:00"
+    },
+    {
+      "slug": "tafsir-ruyat-al-asad-fil-manam",
+      "publishAt": "2026-12-31T22:10:00+00:00"
     }
   ]
 }
